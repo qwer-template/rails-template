@@ -1,0 +1,70 @@
+# frozen_string_literal: true
+
+# Example Posts controller demonstrating:
+# - Pagination with Pagy
+# - I18n support
+# - Error handling
+# - CRUD operations
+#
+# To use this example:
+# 1. Rename from posts_controller.rb.example to posts_controller.rb
+# 2. Ensure Post model is set up (see app/models/post.rb.example)
+# 3. Add routes: resources :posts
+#
+class PostsController < ApplicationController
+  before_action :set_post, only: [:show, :edit, :update, :destroy]
+
+  # GET /posts
+  def index
+    @pagy, @posts = pagy(Post.kept.recent)
+  end
+
+  # GET /posts/:id
+  def show
+  end
+
+  # GET /posts/new
+  def new
+    @post = Post.new
+  end
+
+  # GET /posts/:id/edit
+  def edit
+  end
+
+  # POST /posts
+  def create
+    @post = Post.new(post_params)
+
+    if @post.save
+      redirect_to @post, notice: t('messages.created')
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  # PATCH/PUT /posts/:id
+  def update
+    if @post.update(post_params)
+      redirect_to @post, notice: t('messages.updated')
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # DELETE /posts/:id
+  def destroy
+    @post.discard # Soft delete
+    redirect_to posts_url, notice: t('messages.deleted')
+  end
+
+  private
+
+  def set_post
+    @post = Post.kept.find(params[:id])
+  end
+
+  def post_params
+    params.require(:post).permit(:title, :content)
+  end
+end

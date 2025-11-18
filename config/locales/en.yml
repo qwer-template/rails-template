@@ -29,3 +29,34 @@
 
 en:
   hello: "Hello world"
+
+  common:
+    actions: "Actions"
+    edit: "Edit"
+    delete: "Delete"
+    show: "Show"
+    create: "Create"
+    update: "Update"
+    cancel: "Cancel"
+    save: "Save"
+    back: "Back"
+    search: "Search"
+    filter: "Filter"
+    export: "Export"
+    import: "Import"
+    confirm: "Confirm"
+    confirm_delete: "Are you sure you want to delete?"
+    created_at: "Created At"
+    updated_at: "Updated At"
+
+  messages:
+    created: "Successfully created"
+    updated: "Successfully updated"
+    deleted: "Successfully deleted"
+    not_found: "Record not found"
+    unauthorized: "Unauthorized access"
+    error: "Operation failed"
+
+  errors:
+    messages:
+      not_saved: "Failed to save"

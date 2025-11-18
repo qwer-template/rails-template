@@ -1,0 +1,41 @@
+zh-CN:
+  common:
+    actions: "操作"
+    edit: "编辑"
+    delete: "删除"
+    show: "查看"
+    create: "新建"
+    update: "更新"
+    cancel: "取消"
+    save: "保存"
+    back: "返回"
+    search: "搜索"
+    filter: "筛选"
+    export: "导出"
+    import: "导入"
+    confirm: "确认"
+    confirm_delete: "确定要删除吗?"
+    created_at: "创建时间"
+    updated_at: "更新时间"
+
+  messages:
+    created: "创建成功"
+    updated: "更新成功"
+    deleted: "删除成功"
+    not_found: "未找到记录"
+    unauthorized: "无权访问"
+    error: "操作失败"
+
+  errors:
+    messages:
+      not_saved: "保存失败"
+
+  time:
+    formats:
+      long: "%Y年%m月%d日 %H:%M"
+      short: "%m月%d日 %H:%M"
+
+  date:
+    formats:
+      long: "%Y年%m月%d日"
+      short: "%m月%d日"

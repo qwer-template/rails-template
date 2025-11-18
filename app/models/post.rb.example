@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+# Example Post model demonstrating all template features:
+# - UUID primary key
+# - Soft delete (using Discard gem)
+# - Timestamps
+# - Common scopes from ApplicationRecord
+#
+# To use this example:
+# 1. Create a migration: rails generate migration CreatePosts title:string content:text discarded_at:datetime:index
+# 2. Rename this file from post.rb.example to post.rb
+# 3. Run migrations: rails db:migrate
+#
+class Post < ApplicationRecord
+  # Enable soft delete functionality
+  include SoftDeletable
+
+  # Validations
+  validates :title, presence: true, length: { maximum: 255 }
+  validates :content, presence: true
+
+  # Scopes
+  scope :published, -> { where.not(published_at: nil) }
+  scope :draft, -> { where(published_at: nil) }
+
+  # Instance methods
+  def published?
+    published_at.present?
+  end
+
+  def publish!
+    update!(published_at: Time.current)
+  end
+
+  def unpublish!
+    update!(published_at: nil)
+  end
+end
